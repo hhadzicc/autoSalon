@@ -64,7 +64,10 @@
                 <section id="rights">
                     <h2>@L["PrivacyRightsTitle"]</h2>
                     <p>@L["PrivacyRightsText"]</p>
-                    <a asp-controller="Home" asp-action="Kontakt" class="legal-contact-link">@L["LegalContactSupport"] <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    @if (User.Identity?.IsAuthenticated != true || Autosalon_OneZone.Authorization.AppRoles.CanUseCustomerSupport(User))
+                    {
+                        <a asp-controller="Home" asp-action="Kontakt" class="legal-contact-link">@L["LegalContactSupport"] <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    }
                 </section>
             </article>
         </div>

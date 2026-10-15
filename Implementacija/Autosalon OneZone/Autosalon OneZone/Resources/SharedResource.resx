@@ -2380,4 +2380,5 @@
   <data name="TermsChangesTitle" xml:space="preserve"><value>Changes and questions</value></data>
   <data name="TermsChangesText" xml:space="preserve"><value>These terms may be updated when application features or hosting arrangements change. The date at the top shows the latest version. Contact support with questions about use.</value></data>
   <data name="DemoLoginDivider" xml:space="preserve"><value>Or choose a demo account</value></data>
+  <data name="SupportCustomerOnly" xml:space="preserve"><value>Only customers can send inquiries. Manage support from your staff panel.</value></data>
 </root>

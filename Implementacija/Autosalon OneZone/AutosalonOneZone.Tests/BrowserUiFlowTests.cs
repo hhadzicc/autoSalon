@@ -19,15 +19,21 @@ public class BrowserUiFlowTests
 
         await using var session = await BrowserSession.StartAsync();
         var page = await session.NewPageAsync(baseUrl, width: 1366, height: 900);
+        var title = "E2E status " + Guid.NewGuid().ToString("N")[..8];
+        var buyerPage = await session.NewPageAsync(baseUrl, width: 1366, height: 900);
+        await buyerPage.GotoAsync(Url(baseUrl, "/Account/Login"));
+        await buyerPage.FillAsync("input[name='LoginIdentifier']", Environment.GetEnvironmentVariable("AUTOSALON_E2E_BUYER_LOGIN") ?? "kupac@autosalon.local");
+        await buyerPage.FillAsync("input[name='Password']", Environment.GetEnvironmentVariable("AUTOSALON_E2E_BUYER_PASSWORD") ?? "Kupac123!");
+        await buyerPage.ClickAsync("#loginForm button[type='submit']");
+        await buyerPage.WaitForURLAsync(url => !url.Contains("/Account/Login", StringComparison.OrdinalIgnoreCase));
+        await CreateSupportInquiryAsync(buyerPage, baseUrl, title);
+        Assert.Contains("/Profil/PodrskaDetalji/", buyerPage.Url, StringComparison.OrdinalIgnoreCase);
+        await buyerPage.WaitForSelectorAsync(".support-thread");
+        await buyerPage.WaitForSelectorAsync(".support-reply-form");
+        await buyerPage.CloseAsync();
         await LoginAsAdminAsync(page, baseUrl);
 
-        var title = "E2E status " + Guid.NewGuid().ToString("N")[..8];
-        await CreateSupportInquiryAsync(page, baseUrl, title);
-        Assert.Contains("/Profil/PodrskaDetalji/", page.Url, StringComparison.OrdinalIgnoreCase);
-        await page.WaitForSelectorAsync(".support-thread");
-        await page.WaitForSelectorAsync(".support-reply-form");
-
-        await page.GotoAsync(Url(baseUrl, "/AdminPanel?section=Podrska"));
+        await page.GotoAsync(Url(baseUrl, "/AdminPanel?section=Podrska&queueFilter=all"));
         await page.WaitForSelectorAsync("#podrska-search-input");
         await page.FillAsync("#podrska-search-input", title);
         await page.ClickAsync("#podrska-search-button");
@@ -47,16 +53,16 @@ public class BrowserUiFlowTests
         await page.FillAsync("#messageModalReplyText", "Automated support workflow response.");
         var replyResponseTask = page.WaitForResponseAsync(response =>
             response.Url.Contains("OdgovoriNaPodrsku", StringComparison.OrdinalIgnoreCase));
-        await page.ClickAsync("#messageModalSendWaiting");
+        await page.ClickAsync("#messageModalSendReply");
         Assert.True((await replyResponseTask).Ok);
 
         await page.WaitForFunctionAsync(
-            "expectedTitle => document.querySelector('#podrska-table-body')?.innerText.includes(expectedTitle) && document.querySelector('#podrska-table-body')?.innerText.includes('Čeka kupca')",
+            "expectedTitle => Array.from(document.querySelectorAll('#podrska-table-body tr')).some(row => row.innerText.includes(expectedTitle) && row.querySelector('.status-waiting'))",
             title);
 
         var persistedStatus = await page.EvaluateAsync<string>(
             @"async expectedTitle => {
-                const response = await fetch('/AdminPanel/GetPodrskaJson?searchQuery=' + encodeURIComponent(expectedTitle));
+                const response = await fetch('/AdminPanel/GetPodrskaJson?queueFilter=all&searchQuery=' + encodeURIComponent(expectedTitle));
                 const payload = await response.json();
                 return payload.upiti?.[0]?.status || '';
             }",
@@ -130,7 +136,7 @@ public class BrowserUiFlowTests
         await page.GotoAsync(Url(baseUrl, "/Account/Login"));
         await page.FillAsync("input[name='LoginIdentifier']", Environment.GetEnvironmentVariable("AUTOSALON_E2E_ADMIN_LOGIN") ?? AdminLogin);
         await page.FillAsync("input[name='Password']", Environment.GetEnvironmentVariable("AUTOSALON_E2E_ADMIN_PASSWORD") ?? AdminPassword);
-        await page.ClickAsync("button[type='submit']");
+        await page.ClickAsync("#loginForm button[type='submit']");
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
         var currentUrl = page.Url;

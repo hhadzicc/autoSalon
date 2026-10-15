@@ -189,6 +189,9 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("RequireAdminRole", policy => policy.RequireRole(AppRoles.Administrator));
     options.AddPolicy("RequireProdavacRole", policy => policy.RequireRole(AppRoles.Seller));
     options.AddPolicy("RequireKupacRole", policy => policy.RequireRole(AppRoles.Buyer));
+    options.AddPolicy(AppRoles.CustomerSupportPolicy, policy => policy
+        .RequireAuthenticatedUser()
+        .RequireAssertion(context => AppRoles.CanUseCustomerSupport(context.User)));
 });
 
 builder.Services.AddScoped<IVoziloService, VoziloService>();

@@ -32,6 +32,7 @@
     var cartItemCount = 0;
     var unreadSupportCount = 0;
     var isBuyer = User.IsInRole(AppRoles.Buyer);
+    var canUseCustomerSupport = AppRoles.CanUseCustomerSupport(User);
     var compactVehicleNav = ViewData["CompactVehicleNav"] as bool? == true;
     var currentUser = SignInManager.IsSignedIn(User) ? await UserManager.GetUserAsync(User) : null;
     var currentUserDisplayName = currentUser == null
@@ -49,7 +50,7 @@
             cartItemCount = await CartService.GetItemCountAsync(currentUserId);
         }
     }
-    if (SignInManager.IsSignedIn(User))
+    if (canUseCustomerSupport)
     {
         var currentUserId = UserManager.GetUserId(User);
         if (!string.IsNullOrWhiteSpace(currentUserId))
@@ -246,15 +247,18 @@
                                         </a>
                                     </li>
                                 }
-                                <li>
-                                    <a class="dropdown-item support-menu-link" href="/Profil/Podrska">
-                                        <span><i class="bi bi-chat-square-text-fill me-2"></i>@L["MySupportTickets"]</span>
-                                        @if (unreadSupportCount > 0)
-                                        {
-                                            <span class="support-menu-count">@Math.Min(unreadSupportCount, 99)</span>
-                                        }
-                                    </a>
-                                </li>
+                                @if (canUseCustomerSupport)
+                                {
+                                    <li>
+                                        <a class="dropdown-item support-menu-link" href="/Profil/Podrska">
+                                            <span><i class="bi bi-chat-square-text-fill me-2"></i>@L["MySupportTickets"]</span>
+                                            @if (unreadSupportCount > 0)
+                                            {
+                                                <span class="support-menu-count">@Math.Min(unreadSupportCount, 99)</span>
+                                            }
+                                        </a>
+                                    </li>
+                                }
                                 <li>
                                     <a class="dropdown-item" href="/Profil/Edit#password">
                                         <i class="bi bi-key-fill me-2"></i>@L["NavChangePassword"]
@@ -373,14 +377,17 @@
                                     <span>@L["NavPurchasedItems"]</span>
                                 </a>
                             }
-                            <a class="mobile-nav-link" href="/Profil/Podrska">
-                                <i class="bi bi-chat-square-text-fill" aria-hidden="true"></i>
-                                <span>@L["MySupportTickets"]</span>
-                                @if (unreadSupportCount > 0)
-                                {
-                                    <span class="mobile-nav-count support-menu-count">@Math.Min(unreadSupportCount, 99)</span>
-                                }
-                            </a>
+                            @if (canUseCustomerSupport)
+                            {
+                                <a class="mobile-nav-link" href="/Profil/Podrska">
+                                    <i class="bi bi-chat-square-text-fill" aria-hidden="true"></i>
+                                    <span>@L["MySupportTickets"]</span>
+                                    @if (unreadSupportCount > 0)
+                                    {
+                                        <span class="mobile-nav-count support-menu-count">@Math.Min(unreadSupportCount, 99)</span>
+                                    }
+                                </a>
+                            }
                             <a class="mobile-nav-link" href="/Profil/Edit#password">
                                 <i class="bi bi-key-fill" aria-hidden="true"></i>
                                 <span>@L["NavChangePassword"]</span>

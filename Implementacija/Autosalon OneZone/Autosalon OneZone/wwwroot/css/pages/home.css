@@ -818,3 +818,16 @@
     color: #245ed5;
 }
 
+.support-action-disabled:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.support-availability-note {
+    margin: 14px 0 0;
+    color: #64748b;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}

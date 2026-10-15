@@ -12,6 +12,7 @@ using Autosalon_OneZone.Services;
 using Microsoft.AspNetCore.Authorization;
 using System.Globalization;
 using Microsoft.AspNetCore.RateLimiting;
+using Autosalon_OneZone.Authorization;
 
 namespace Autosalon_OneZone.Controllers
 {
@@ -49,13 +50,17 @@ namespace Autosalon_OneZone.Controllers
         [HttpGet]
         public IActionResult Kontakt()
         {
+            if (User.Identity?.IsAuthenticated == true && !AppRoles.CanUseCustomerSupport(User))
+            {
+                return Forbid();
+            }
             var viewModel = new KontaktViewModel();
 
             return View(viewModel);
         }
 
         [HttpPost]
-        [Authorize]
+        [Authorize(Policy = AppRoles.CustomerSupportPolicy)]
         [EnableRateLimiting("support-messages")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Kontakt(KontaktViewModel model)

@@ -297,6 +297,7 @@ namespace Autosalon_OneZone.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policy = AppRoles.CustomerSupportPolicy)]
         public async Task<IActionResult> Podrska(string? returnUrl = null)
         {
             var userId = _userManager.GetUserId(User);
@@ -315,6 +316,7 @@ namespace Autosalon_OneZone.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policy = AppRoles.CustomerSupportPolicy)]
         public async Task<IActionResult> PodrskaDetalji(int id)
         {
             var userId = _userManager.GetUserId(User);
@@ -330,6 +332,7 @@ namespace Autosalon_OneZone.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [EnableRateLimiting("support-messages")]
+        [Authorize(Policy = AppRoles.CustomerSupportPolicy)]
         public async Task<IActionResult> PosaljiPorukuPodrske(int id, SupportMessageInputViewModel input)
         {
             var userId = _userManager.GetUserId(User);
@@ -367,6 +370,7 @@ namespace Autosalon_OneZone.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Policy = AppRoles.CustomerSupportPolicy)]
         public async Task<IActionResult> PonovoOtvoriPodrsku(int id)
         {
             var userId = _userManager.GetUserId(User);

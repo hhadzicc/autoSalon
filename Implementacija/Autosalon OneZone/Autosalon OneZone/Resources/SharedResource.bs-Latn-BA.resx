@@ -2380,4 +2380,5 @@
   <data name="TermsChangesTitle" xml:space="preserve"><value>Izmjene i pitanja</value></data>
   <data name="TermsChangesText" xml:space="preserve"><value>Uslovi se mogu ažurirati kada se promijene funkcije aplikacije ili način hostovanja. Datum na vrhu stranice pokazuje posljednju verziju. Za pitanja o korišćenju obratite se podršci.</value></data>
   <data name="DemoLoginDivider" xml:space="preserve"><value>Ili odaberite demo nalog</value></data>
+  <data name="SupportCustomerOnly" xml:space="preserve"><value>Slanje upita dostupno je samo kupcima. Podrškom upravljate kroz svoj panel.</value></data>
 </root>

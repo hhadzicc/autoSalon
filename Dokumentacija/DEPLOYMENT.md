@@ -18,7 +18,7 @@ email delivery or payment configuration.
 
 The public demo is available at:
 
-[https://autosalon.hamzahadzic.site](https://autosalon.hamzahadzic.site)
+[https://autosalon.hhadzic.me](https://autosalon.hhadzic.me)
 
 The server uses the default `docker-compose.yml`. The web container listens only
 on `127.0.0.1:8080`, while a host Cloudflare Tunnel provides the public HTTPS

@@ -2,7 +2,7 @@
 
 A few selected screens are shown below. They represent only a small part of the
 application; the complete experience is available in the
-[live demo](https://autosalon.hamzahadzic.site).
+[live demo](https://autosalon.hhadzic.me).
 
 ## Public Experience
 

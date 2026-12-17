@@ -3,7 +3,7 @@
 Autosalon OneZone is a responsive ASP.NET Core MVC application for browsing,
 selling and purchasing vehicles.
 
-[Live demo](https://autosalon.hamzahadzic.site)
+[Live demo](https://autosalon.hhadzic.me)
 
 ## Features
 

@@ -36,9 +36,6 @@ jobs:
       - name: Run tests in .NET 8 SDK container
         run: docker build --target test --tag autosalon-tests:${{ github.sha }} .
 
-      - name: Build production image
-        run: docker build --target final --tag autosalon:${{ github.sha }} .
-
   publish:
     name: Publish application image
     needs: verify
